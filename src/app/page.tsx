@@ -1,103 +1,84 @@
-import Image from "next/image";
+import React from 'react';
+import Footer from './components/Footer';
+// You can use lucide-react for icons, or inline SVGs if preferred.
+// For simplicity, I'm using inline SVGs for this example.
+const GlobeIcon = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-16 h-16 text-blue-500 md:w-20 md:h-20">
+    <circle cx="12" cy="12" r="10"></circle>
+    <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path>
+    <path d="M2 12h20"></path>
+    <path d="M12 2a14.5 14.5 0 0 1 10 0 14.5 14.5 0 0 1-10 0"></path>
+  </svg>
+);
 
-export default function Home() {
+const CloudOffIcon = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-16 h-16 text-green-500 md:w-20 md:h-20">
+    <path d="M22 14a5 5 0 0 0-5 5v1h-1a7 7 0 0 0-7-7c-2 0-3 1-3 1"></path>
+    <path d="M14.5 2.5a5 5 0 0 0-5 5v1h-1a7 7 0 0 0-7 7c-2 0-3 1-3 1"></path>
+    <path d="m2 2 20 20"></path>
+  </svg>
+);
+
+const TrendingUpIcon = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-16 h-16 text-purple-500 md:w-20 md:h-20">
+    <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
+    <polyline points="16 7 22 7 22 13"></polyline>
+  </svg>
+);
+
+
+function App() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <div className="min-h-screen bg-gray-50 flex flex-col justify-between font-inter">
+      {/* Main Content Area */}
+      <main className="flex-grow flex items-center justify-center p-4">
+        {/* Changed max-w-4xl to w-full for fullscreen effect and increased vertical padding */}
+        <div className="w-full mx-auto text-center space-y-8 py-24 px-6 sm:px-8 bg-white rounded-xl shadow-lg">
+          {/* Hero Section */}
+          <div className="space-y-4">
+            <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-gray-900 leading-tight">
+              Breathe Easier.<br className="hidden sm:inline" /> Know Your Air.
+            </h1>
+            <p className="text-lg sm:text-xl text-gray-600 max-w-2xl mx-auto">
+              Get real-time Air Quality Index (AQI) data for your location and stay informed about the air you breathe.
+              Your health, our priority.
+            </p>
+          </div>
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+          {/* Call to Action */}
+          <div>
+            <button className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-full shadow-lg transition duration-300 ease-in-out transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-75">
+              Check Your Local AQI Now
+            </button>
+          </div>
+
+          {/* Features Section */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pt-12">
+            <div className="flex flex-col items-center text-center space-y-3 p-6 bg-blue-50 rounded-lg shadow-sm">
+              <GlobeIcon />
+              <h3 className="text-xl font-semibold text-gray-800">Global Coverage</h3>
+              <p className="text-gray-600">Access air quality data from cities and regions worldwide.</p>
+            </div>
+
+            <div className="flex flex-col items-center text-center space-y-3 p-6 bg-green-50 rounded-lg shadow-sm">
+              <CloudOffIcon />
+              <h3 className="text-xl font-semibold text-gray-800">Pollutant Insights</h3>
+              <p className="text-gray-600">Understand levels of PM2.5, PM10, Ozone, and more.</p>
+            </div>
+
+            <div className="flex flex-col items-center text-center space-y-3 p-6 bg-purple-50 rounded-lg shadow-sm">
+              <TrendingUpIcon />
+              <h3 className="text-xl font-semibold text-gray-800">Historical Trends</h3>
+              <p className="text-gray-600">Track air quality changes over time for informed decisions.</p>
+            </div>
+          </div>
         </div>
       </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+
+      <Footer />
+      
     </div>
   );
 }
+
+export default App;
